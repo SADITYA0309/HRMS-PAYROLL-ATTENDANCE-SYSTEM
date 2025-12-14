@@ -1,0 +1,27 @@
+version: "3.9"
+
+services:
+
+  db:
+    image: mysql:8
+    container_name: hrms_db
+    environment:
+      MYSQL_ROOT_PASSWORD: "Cypher@3902"
+      MYSQL_DATABASE: mgmt
+    ports:
+      - "3306:3306"
+    volumes:
+      - dbdata:/var/lib/mysql
+
+  api:
+    build: .
+    container_name: hrms_api
+    depends_on:
+      - db
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+
+volumes:
+  dbdata:
